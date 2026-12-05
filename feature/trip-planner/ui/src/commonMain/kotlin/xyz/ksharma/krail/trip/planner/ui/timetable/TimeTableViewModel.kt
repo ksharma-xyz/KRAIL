@@ -72,7 +72,10 @@ import xyz.ksharma.krail.trip.planner.ui.state.timetable.Trip
 import xyz.ksharma.krail.trip.planner.ui.timetable.business.CarriageForecastLoader
 import xyz.ksharma.krail.trip.planner.ui.timetable.business.DisruptionAnalytics
 import xyz.ksharma.krail.trip.planner.ui.timetable.business.DisruptionLoader
+import xyz.ksharma.krail.trip.planner.ui.timetable.business.NextTrainLoader
+import xyz.ksharma.krail.trip.planner.ui.timetable.business.NextTrainSearch
 import xyz.ksharma.krail.trip.planner.ui.timetable.business.buildJourneyListWithRawData
+import xyz.ksharma.krail.trip.planner.ui.timetable.business.endpointProductClasses
 import xyz.ksharma.krail.trip.planner.ui.timetable.business.withCarriages
 import xyz.ksharma.krail.trip.planner.ui.timetable.business.withNextServices
 import kotlin.time.Clock
@@ -117,6 +120,14 @@ class TimeTableViewModel(
     )
 
     private val disruptionAnalytics = DisruptionAnalytics(analytics)
+
+    private val nextTrainLoader = NextTrainLoader(
+        tripPlanningService = tripPlanningService,
+        endpointProductClasses = { trip -> endpointProductClasses(sandook, trip) },
+        scope = viewModelScope,
+        dispatcher = ioDispatcher,
+        nowEpochSec = { clock.now().epochSeconds },
+    )
 
     private val _uiState: MutableStateFlow<TimeTableState> = MutableStateFlow(TimeTableState())
     val uiState: StateFlow<TimeTableState> = _uiState
@@ -762,6 +773,7 @@ class TimeTableViewModel(
         // instead of the generic "no route found" message.
         val emptyDueToModeFilter = unselectedModes.isNotEmpty() &&
             mergedJourneys.isNotEmpty() && journeyList.isEmpty()
+        val nextTrain = nextTrainBanner(journeyList)
 
         updateUiState {
             copy(
@@ -774,9 +786,24 @@ class TimeTableViewModel(
                 canLoadMore = PAGINATION_ENABLED && journeyList.isNotEmpty() &&
                     loadMoreCount < MAX_LOAD_MORE_COUNT,
                 paginationEnabled = PAGINATION_ENABLED,
-                disruptionBanner = disruptionLoader.bannerFor(journeyList, unselectedModes),
+                disruptionBanner = disruptionLoader.bannerFor(journeyList, unselectedModes, nextTrain),
             )
         }
+    }
+
+    /** The next train-only departure, when no result is by train (ERD section 11). Loads beside the results. */
+    private fun nextTrainBanner(journeyList: List<TimeTableState.JourneyCardInfo>) = tripInfo?.let { trip ->
+        nextTrainLoader.bannerFor(
+            search = NextTrainSearch(
+                trip = trip,
+                date = dateTimeSelectionItem?.toYYYYMMDD(),
+                time = dateTimeSelectionItem?.toHHMM(),
+                isLeaving = dateTimeSelectionItem?.option != JourneyTimeOptions.ARRIVE,
+                unselectedModes = unselectedModes.toSet(),
+            ),
+            journeys = journeyList,
+            onChanged = ::updateUiStateWithFilteredTrips,
+        )
     }
 
     /**

@@ -17,6 +17,7 @@ import xyz.ksharma.krail.trip.planner.ui.state.disruption.DisruptionRepository
 import xyz.ksharma.krail.trip.planner.ui.state.disruption.DisruptionSeverity
 import xyz.ksharma.krail.trip.planner.ui.state.timetable.TimeTableState.JourneyCardInfo
 import xyz.ksharma.krail.trip.planner.ui.state.timetable.Trip
+import xyz.ksharma.krail.trip.planner.ui.timetable.business.fixtures.NextTrainTripFixtures
 import xyz.ksharma.krail.trip.planner.ui.timetable.business.fixtures.ReplacementBusTripFixtures
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -178,5 +179,24 @@ class DisruptionLoaderTest {
         advanceUntilIdle()
 
         assertEquals(0, changes)
+    }
+
+    @Test
+    fun `Given a replacement-bus banner and a next train Then the replacement-bus banner shows`() = runTest {
+        val nextTrain = DisruptionBannerState.NextTrain(title = "Next train", departureEpochSec = 1L)
+        val tallawong = journeys(ReplacementBusTripFixtures.TALLAWONG_TO_BANKSTOWN_NIGHT)
+
+        val banner = loader(this, repo = null).bannerFor(tallawong, emptySet(), nextTrain)
+
+        assertIs<DisruptionBannerState.ReplacementBuses>(banner)
+    }
+
+    @Test
+    fun `Given no other banner and a next train Then the next train shows`() = runTest {
+        val nextTrain = DisruptionBannerState.NextTrain(title = "Next train", departureEpochSec = 1L)
+        val sevenHills = journeys(NextTrainTripFixtures.SEVEN_HILLS_TO_REDFERN)
+
+        assertEquals(nextTrain, loader(this, repo = null).bannerFor(sevenHills, emptySet(), nextTrain))
+        assertEquals(DisruptionBannerState.None, loader(this, repo = null).bannerFor(sevenHills, emptySet()))
     }
 }

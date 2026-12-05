@@ -71,10 +71,16 @@ internal class DisruptionLoader(
      * and no network call. [journeys] are already filtered by the rider's modes, so hiding the bus mode
      * hides the banner. See [replacementBusBanner].
      */
-    fun bannerFor(journeys: List<JourneyCardInfo>, unselectedModes: Set<Int>): DisruptionBannerState {
+    fun bannerFor(
+        journeys: List<JourneyCardInfo>,
+        unselectedModes: Set<Int>,
+        nextTrain: DisruptionBannerState.NextTrain? = null,
+    ): DisruptionBannerState {
         val hasReplacement = journeys.any { it.hasReplacementBusLeg() }
         val metroBanner = metroBannerFor(journeys, unselectedModes, hasReplacement)
-        return replacementBusBanner(journeys, metroBanner)
+        val banner = replacementBusBanner(journeys, metroBanner)
+        // A replacement-bus or metro banner says more, so the next train only shows without one (A17).
+        return if (banner is DisruptionBannerState.None && nextTrain != null) nextTrain else banner
     }
 
     private fun metroBannerFor(
@@ -98,17 +104,9 @@ internal class DisruptionLoader(
         )
     }
 
-    /** Modes that serve both ends. A mode at only one end does not make this a trip on that mode. */
     private fun endpointClassesFor(trip: Trip): Set<Int> {
         if (endpointsFor == trip.tripId) return endpointClasses
-        val rows = sandook.selectStopsByIds(listOf(trip.fromStopId, trip.toStopId))
-        val perStop = listOf(trip.fromStopId, trip.toStopId).map { id ->
-            rows.firstOrNull { it.stopId == id }?.productClasses.orEmpty()
-                .split(',')
-                .mapNotNull { it.trim().toIntOrNull() }
-                .toSet()
-        }
-        endpointClasses = perStop.reduce { a, b -> a intersect b }
+        endpointClasses = endpointProductClasses(sandook, trip)
         endpointsFor = trip.tripId
         return endpointClasses
     }
@@ -119,4 +117,15 @@ internal class DisruptionLoader(
         /** With no results there is no time span to compare, so look two hours ahead. */
         const val NO_RESULTS_SPAN_SEC = 2 * 60 * 60L
     }
+}
+
+/** Modes that serve both ends, from the bundled stop table. A mode at only one end does not make this a trip on that mode. */
+internal fun endpointProductClasses(sandook: Sandook, trip: Trip): Set<Int> {
+    val rows = sandook.selectStopsByIds(listOf(trip.fromStopId, trip.toStopId))
+    return listOf(trip.fromStopId, trip.toStopId).map { id ->
+        rows.firstOrNull { it.stopId == id }?.productClasses.orEmpty()
+            .split(',')
+            .mapNotNull { it.trim().toIntOrNull() }
+            .toSet()
+    }.reduce { a, b -> a intersect b }
 }

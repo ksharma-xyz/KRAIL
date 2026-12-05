@@ -52,6 +52,16 @@ internal fun PreviewBannerSurface(width: Dp? = null, content: @Composable () -> 
     }
 }
 
+@PreviewComponent
+@Composable
+private fun PreviewNextTrainBanner() {
+    PreviewBannerSurface {
+        NextTrainBanner(
+            title = "Next train to Redfern Station leaves Monday\u00A07\u00A0Dec, 3:39\u00A0AM",
+        )
+    }
+}
+
 @ScreenshotTest
 @PreviewComponent
 @Composable

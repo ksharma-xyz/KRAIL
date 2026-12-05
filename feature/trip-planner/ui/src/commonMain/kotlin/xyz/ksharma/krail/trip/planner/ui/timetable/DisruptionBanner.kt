@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
@@ -73,6 +74,7 @@ internal fun LazyListScope.disruptionBannerItem(
                 onMoreInfo = onMoreInfo,
                 modifier = bannerModifier,
             )
+            is DisruptionBannerState.NextTrain -> NextTrainBanner(title = banner.title, modifier = bannerModifier)
             DisruptionBannerState.None -> Unit
         }
     }
@@ -131,6 +133,31 @@ internal fun ReplacementBusesBanner(
     )
 }
 
+/**
+ * The planner's next train-only departure, when no result on screen is by train. Only the time, never a
+ * cause, and nothing to open: there is no alert behind it (ERD section 11, A15 and A16).
+ */
+@Composable
+internal fun NextTrainBanner(title: String, modifier: Modifier = Modifier) {
+    val tile = remember(title) {
+        InfoTileData(
+            key = "disruption:next-train",
+            title = title,
+            description = title,
+            type = InfoTileData.InfoTileType.CRITICAL_ALERT,
+            showDismissButton = false,
+        )
+    }
+    InfoTile(
+        infoTileData = tile,
+        onCtaClick = {},
+        onDismissClick = {},
+        modifier = modifier,
+        expandable = false,
+        leadingIcon = { DisruptionWarningBadge() },
+    )
+}
+
 /** The planner's line alert as NSW wrote it, with its own markup, in the app's existing alert text. */
 @Composable
 private fun LineAlertContent(alert: ServiceAlert) {
@@ -149,14 +176,19 @@ private fun LineAlertContent(alert: ServiceAlert) {
  */
 @Composable
 internal fun DisruptionWarningBadge(modifier: Modifier = Modifier) {
-    val titleLine = KrailTheme.typography.titleMedium.lineHeight
-    val lineHeight = with(LocalDensity.current) {
-        if (titleLine.isSpecified) titleLine.toDp() else BADGE_SIZE
+    val title = KrailTheme.typography.titleMedium
+    val (lineHeight, capsLift) = with(LocalDensity.current) {
+        val line = if (title.lineHeight.isSpecified) title.lineHeight.toDp() else BADGE_SIZE
+        val lift = if (title.fontSize.isSpecified) title.fontSize.toDp() * CAPS_LIFT_EM else 0.dp
+        line to lift
     }
     Box(
         modifier = modifier
-            // The tile top-aligns its icon, so push the circle down to the middle of the first line.
-            .padding(top = ((lineHeight - BADGE_SIZE) / 2).coerceAtLeast(0.dp))
+            // The tile top-aligns its icon. Move the circle to the middle of the first line, then up to the middle
+            // of its capitals: the line box also holds the space below the baseline, so its middle sits lower than
+            // the letters. An offset, not padding, because at a small font the line is shorter than the circle and
+            // the move is upwards. Measured on a Pixel 6 Pro at 0.85 font scale: capitals 0.08 em above the middle.
+            .offset(y = (lineHeight - BADGE_SIZE) / 2 - capsLift)
             .size(BADGE_SIZE)
             .clip(CircleShape)
             .background(KrailTheme.colors.alert),
@@ -172,6 +204,7 @@ internal fun DisruptionWarningBadge(modifier: Modifier = Modifier) {
 }
 
 private val BADGE_SIZE = 20.dp
+private const val CAPS_LIFT_EM = 0.08f
 private val BADGE_GLYPH_SIZE = 12.dp
 private val BADGE_GLYPH_COLOR = Color(0xFF010101)
 

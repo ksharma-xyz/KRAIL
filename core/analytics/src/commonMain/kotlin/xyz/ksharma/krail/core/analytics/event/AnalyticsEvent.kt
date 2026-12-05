@@ -1077,6 +1077,9 @@ sealed class AnalyticsEvent(val name: String, rawProperties: Map<String, Any>? =
         companion object {
             const val REASON_MODE_MISSING = "mode_missing"
             const val REASON_REPLACEMENT_BUS = "replacement_bus"
+
+            /** No result was by train only and the planner's next train leaves after the last one shown. */
+            const val REASON_NEXT_TRAIN = "next_train"
         }
     }
 

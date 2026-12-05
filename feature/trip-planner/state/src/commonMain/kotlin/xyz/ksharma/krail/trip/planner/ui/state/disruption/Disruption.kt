@@ -63,4 +63,15 @@ sealed interface DisruptionBannerState {
         val disruption: Disruption? = null,
         val lineAlert: ServiceAlert? = null,
     ) : DisruptionBannerState
+
+    /**
+     * No result on screen is by train only, and the planner's own next train-only trip leaves after the
+     * last of them. [title] is the planner's departure time and nothing else, for example "Next train to
+     * Redfern leaves Monday 7 Dec, 3:39 AM": it never says why, because the cause would be our guess. It has no
+     * alert behind it, so it does not expand. See section 11 of the service-disruptions ERD.
+     */
+    data class NextTrain(
+        val title: String,
+        val departureEpochSec: Long,
+    ) : DisruptionBannerState
 }

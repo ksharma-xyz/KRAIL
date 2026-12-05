@@ -1,6 +1,7 @@
 # Feature ERD: Service disruptions in trip results
 
-Status: Agreed 2026-11-21 (version 2, real API fields only). Every row of section 9 is signed.
+Status: Version 2 agreed 2026-11-21 (real API fields only) and built. Version 3, the next-train banner
+(section 11), is approved 2026-12-05 (A13 to A17 signed).
 Version 1 is built for the metro banner.
 Owner: ksharma-xyz
 Touches: `feature/trip-planner/state`, `feature/trip-planner/network`, `feature/trip-planner/ui`
@@ -262,3 +263,79 @@ Each PR is under 500 lines with one concern and its own cost line.
 3. Deferred, each its own change: heads-up for closures later today (A9), light rail and ferry
    replacements, regional coaches, saved-trip chip, a train alert feed only if a data field that
    names the closed stations is found.
+
+## 11. Version 3: next-train banner (approved 2026-12-05)
+
+### Problem
+
+Seven Hills to Redfern, Sat 5 Dec 2026, 11:26 am. Trains were replaced between Penrith, Richmond and
+Granville. The planner returned ordinary route buses (611, 607X, 610X, product 5) and then a train or
+metro, so no result had a replacement-bus leg and version 2 showed nothing (A4).
+
+### Rule
+
+Ask the same planner for the same trip with every other mode excluded, and show the time it gives.
+
+1. Origin and destination are both train stations, and the rider has not filtered trains out.
+2. No result on screen is by train only (every leg except walks is product class 1). Otherwise stop: no call.
+3. Request the same trip, leaving at the same time, with classes 2, 4, 5, 7, 9 and 11 excluded. It goes
+   through the existing trip service, so `calcNumberOfTrips` stays 6. Leaving searches only: an arrive-by
+   list walks backwards, so "after the last result" means nothing there.
+4. Show the banner when the earliest train-only trip leaves after the last result on screen.
+
+Text: "Next train to Redfern Station leaves Monday 7 Dec, 3:39 AM", or "today, 4:11 PM" later the same day. It never says why. The time is the planner's own
+answer. Closed, cancelled or trackwork would be our inference, so those words are not used.
+
+### Evidence: 22 live trips, 5 Dec 2026, searches for 5 to 10 Dec
+
+| Group | Trips | Result |
+|---|---|---|
+| Closure at the origin, destination or mid-trip | Seven Hills to Redfern (Sat and Sun), Parramatta to Central, Penrith to Redfern, Auburn to Penrith, Redfern to Seven Hills, Seven Hills to Blacktown, Strathfield to Katoomba | 8 of 8 show |
+| Metro is faster on a normal day | Epping to Chatswood (day and 1:30 am), Sydenham to Chatswood, Bankstown to Redfern | 4 of 4 quiet |
+| Normal day, train-only trip on screen | Epping to Central, Liverpool to Chatswood, Hornsby to Parramatta, Olympic Park to Central, Penrith to Redfern | 5 of 5 quiet, no call |
+| Normal overnight, train-only trip on screen | Seven Hills to Redfern, Hornsby to Central, Bankstown to Redfern, Richmond to Central | 4 of 4 quiet, no call |
+| Normal overnight, night buses fill the screen | Parramatta to Liverpool, 1:00 am | Shows "4:27 am". True, but not a closure |
+
+The run also required a "Temporary buses" departure at either end. It changed none of the 22 outcomes
+and costs up to two more calls of up to 263 KB decoded, so it is not part of the rule.
+
+### Cost budget
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | API calls | 0 when any result is by train only. Otherwise 1 per search, then at most 1 per 5 minutes while visible. |
+| 2 | Payload | Measured 2 to 103 KB compressed, 12 to 434 KB decoded, asking for one trip. The build asks for six through the existing service; Seven Hills to Redfern was the same 8 KB and 40 KB either way, since NSW had one train to offer. |
+| 3 | Timing | Measured 0.19 to 1.3 s, after the results are shown. Never blocks them. |
+| 4 | UX | No spinner. Slow, failed or offline: no banner, results unaffected. |
+| 5 | Network efficiency | Cached 5 minutes per trip and search time, one request at a time, no retry. A failure keeps the last answer for the same search and waits out the 5 minutes. |
+| 6 | Battery | No timer and no background work. Rides the existing visible-screen refresh. |
+| 7 | Shared limits | One extra trip call, only for searches with no train-only result. A BFF could answer both in one reply. |
+
+### Assumptions for approval
+
+| # | Assumption | Reads | What breaks if it is wrong | Decision |
+|---|---|---|---|---|
+| A13 | Reverses A4 for trains: a rider moved to another mode is told when the next train leaves. | Data fields | None known beyond A14 to A17. | Approved by ksharma-xyz, 2026-12-05 |
+| A14 | The banner shows when no result is by train only and the next train-only trip leaves after the last result. | Product class and departure time, both data fields | It can also show overnight when night buses fill the screen. The time is still true. | Approved by ksharma-xyz, 2026-12-05 |
+| A15 | The text gives the next train time and no cause. | Planner departure time | The rider is not told it is trackwork. | Approved by ksharma-xyz, 2026-12-05 |
+| A16 | Exception to A11: this banner has no alert link and does not expand. | None | The rider cannot open details from it. | Approved by ksharma-xyz, 2026-12-05 |
+| A17 | When a replacement-bus or metro banner also applies, that one shows and this one does not. | Existing banner state | The next train time is hidden on those trips. | Approved by ksharma-xyz, 2026-12-05 |
+
+### Known limits
+
+- The planner's time is the timetable it holds. A sudden fault it has not loaded shows no banner.
+- "Train only" can be a roundabout trip. Parramatta to Central gave 6:23 pm using two Blue Mountains trains.
+- A closure that leaves any train-only trip on screen, however slow, shows no banner.
+- Trains only. Metro keeps its version 1 rule.
+
+### Built
+
+`business/NextTrain.kt` (the rule), `business/NextTrainLoader.kt` (the request and cache), `NextTrainBanner` in
+`DisruptionBanner.kt`, the A17 precedence in `DisruptionLoader.bannerFor`. Analytics: `disruption_status` with
+`reason = next_train` and `transportMode = planner`.
+
+### Tests
+
+`NextTrainTest`, `NextTrainLoaderTest` and the precedence cases in `DisruptionLoaderTest`, on the real Seven Hills
+to Redfern replies captured at 3:19 pm on 5 Dec 2026 (`fixtures/NextTrainTripFixtures.kt`), plus: failed or slow request leaves results untouched,
+no call when a train-only result exists, trains filtered out, and the A17 precedence.

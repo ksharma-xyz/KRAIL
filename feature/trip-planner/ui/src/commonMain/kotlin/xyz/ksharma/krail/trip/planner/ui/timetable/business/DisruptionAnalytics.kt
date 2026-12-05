@@ -83,7 +83,13 @@ private fun DisruptionBannerState.reported(): Reported? = when (this) {
         source = disruption?.feed?.feedName ?: PLANNER_SOURCE,
         reason = DisruptionStatusEvent.REASON_REPLACEMENT_BUS,
     )
+    is DisruptionBannerState.NextTrain -> Reported(
+        key = NEXT_TRAIN_KEY,
+        source = PLANNER_SOURCE,
+        reason = DisruptionStatusEvent.REASON_NEXT_TRAIN,
+    )
 }
 
 private const val REPLACEMENT_LEG_KEY = "replacement_leg"
+private const val NEXT_TRAIN_KEY = "next_train"
 private const val PLANNER_SOURCE = "planner"

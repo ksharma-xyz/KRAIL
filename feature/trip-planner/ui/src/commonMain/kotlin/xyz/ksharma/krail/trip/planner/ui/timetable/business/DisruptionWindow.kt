@@ -41,6 +41,28 @@ internal fun formatDisruptionWindow(
     }
 }
 
+/**
+ * "Next train to Redfern leaves today, 4:11 PM", else with the day and date in full so it cannot be misread:
+ * "Next train to Redfern leaves Monday 7 Dec, 3:39 AM".
+ */
+@OptIn(ExperimentalTime::class)
+internal fun formatNextTrainTitle(
+    destinationName: String,
+    departureEpochSec: Long,
+    nowEpochSec: Long,
+    zone: TimeZone = SYDNEY,
+): String {
+    val departure = Instant.fromEpochSeconds(departureEpochSec).toLocalDateTime(zone)
+    val today = Instant.fromEpochSeconds(nowEpochSec).toLocalDateTime(zone).date
+    val day = if (departure.date == today) {
+        "today"
+    } else {
+        "${departure.dayOfWeek.fullName()}$NBSP${departure.day}$NBSP${departure.month.shortName()}"
+    }
+    val time = "$day, ${departure.clock()}"
+    return "Next train to $destinationName leaves $time"
+}
+
 /** "Mon 23 Nov". */
 private fun LocalDateTime.dayAndDate(): String =
     "${dayOfWeek.shortName()}$NBSP$day$NBSP${month.shortName()}"
@@ -51,6 +73,8 @@ private fun LocalDateTime.clock(): String {
     val minutes = if (minute < TEN) "0$minute" else minute.toString()
     return "$displayHour:$minutes$NBSP${if (hour < NOON) "AM" else "PM"}"
 }
+
+private fun DayOfWeek.fullName(): String = name.lowercase().replaceFirstChar { it.uppercase() }
 
 private fun DayOfWeek.shortName(): String = name.take(SHORT_NAME_LENGTH).lowercase().replaceFirstChar { it.uppercase() }
 

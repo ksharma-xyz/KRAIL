@@ -154,4 +154,18 @@ class DisruptionAnalyticsTest {
 
         assertEquals("disruption_planner", fake.getTrackedEvent("info_tile_interaction")?.properties?.get("key"))
     }
+
+    @Test
+    fun `Given the next-train banner Then it is reported as the planner's next train`() {
+        val nextTrain = DisruptionBannerState.NextTrain(
+            title = "Next train to B leaves Mon 3:39 AM",
+            departureEpochSec = 1L,
+        )
+
+        analytics.trackShown(nextTrain, trip, visibleJourneyCount = 2)
+
+        val event = fake.getTrackedEvent("disruption_status")
+        assertEquals("next_train", event?.properties?.get("reason"))
+        assertEquals("planner", event?.properties?.get("transportMode"))
+    }
 }

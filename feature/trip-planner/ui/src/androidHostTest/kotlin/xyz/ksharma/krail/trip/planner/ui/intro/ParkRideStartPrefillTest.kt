@@ -21,6 +21,7 @@ class ParkRideStartPrefillTest {
     fun `a station that resolves pre-fills with its stop id and the stop's own name`() {
         assertEquals(SuggestedStop("275010", "Penrith Station"), prefill("Penrith"))
         assertEquals(SuggestedStop("2155384", "Tallawong Station"), prefill("Tallawong"))
+        assertEquals(SuggestedStop("211420", "West Ryde Station"), prefill("West Ryde"))
     }
 
     @Test
@@ -36,11 +37,6 @@ class ParkRideStartPrefillTest {
     }
 
     @Test
-    fun `a station whose stop is not in the stops table pre-fills nothing`() {
-        assertNull(prefill("West Ryde"))
-    }
-
-    @Test
     fun `a station with several stops uses one that resolves, not the smallest id`() {
         // Mona Vale's smallest id, 2103108, is not in the table. Its other stop, 210318, is.
         assertEquals(
@@ -50,7 +46,7 @@ class ParkRideStartPrefillTest {
     }
 
     @Test
-    fun `a lookup that returns a blank name counts as not resolved`() {
+    fun `a station whose stop is not in the stops table, or has a blank name there, pre-fills nothing`() {
         val station = stations.single { it.stationName == "Penrith" }
 
         assertNull(parkRideStartPrefill(station) { "  " })

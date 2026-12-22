@@ -40,12 +40,12 @@ class NearestParkRideStationTest {
 
     @Test
     fun `those same riders do have one a few kilometres further out`() {
-        // Ashfield is about 7.7 km from Town Hall and 7.5 km from Central, Seven Hills about 8 km
-        // from Parramatta. A wider radius is the only thing that changes the answer.
+        // Ashfield is about 7.7 km from Town Hall and 7.5 km from Central, West Ryde about 8 km from
+        // Parramatta. A wider radius is the only thing that changes the answer.
         assertNull(nearest(locationOf(TOWN_HALL), radiusKm = 7.0))
         assertEquals("Ashfield", nearest(locationOf(TOWN_HALL), radiusKm = 8.0))
         assertEquals("Ashfield", nearest(locationOf(CENTRAL), radiusKm = 8.0))
-        assertEquals("Seven Hills", nearest(locationOf(PARRAMATTA), radiusKm = 8.5))
+        assertEquals("West Ryde", nearest(locationOf(PARRAMATTA), radiusKm = 8.5))
     }
 
     private fun widening(
@@ -64,7 +64,7 @@ class NearestParkRideStationTest {
     fun `a rider with none within five kilometres gets the nearest within ten, on the second pass`() {
         assertEquals("Ashfield", widening(locationOf(TOWN_HALL)))
         assertEquals("Ashfield", widening(locationOf(CENTRAL)))
-        assertEquals("Seven Hills", widening(locationOf(PARRAMATTA)))
+        assertEquals("West Ryde", widening(locationOf(PARRAMATTA)))
     }
 
     @Test
@@ -133,13 +133,10 @@ class NearestParkRideStationTest {
     }
 
     @Test
-    fun `the real catalogue has a station with no coordinates and it is never offered`() {
-        val unresolved = stations.filter { it.position == null }
-        val atWestRyde = LatLng(-33.8064, 151.0906)
-
-        assertEquals(listOf("West Ryde"), unresolved.map { it.stationName })
-        // Nothing is nearer than Lindfield Village Green, so only the missing coordinate keeps West Ryde out.
-        assertEquals("Lindfield Village Green", nearest(atWestRyde, radiusKm = 20.0))
+    fun `every station in the real catalogue has coordinates, so each one can be offered`() {
+        // West Ryde had none while the bundled data carried its bus stop's id in place of the station's.
+        assertEquals(emptyList(), stations.filter { it.position == null }.map { it.stationName })
+        assertEquals("West Ryde", nearest(LatLng(-33.8064, 151.0906)))
     }
 
     @Test

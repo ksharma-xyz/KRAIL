@@ -119,8 +119,9 @@ erDiagram
 - A Park & Ride "station" is not always a station. In the default catalogue (42 rows, 37 facilities) seven rows point at bus
   stops named like "Warriewood B-Line, Pittwater Rd". A start label built as "<name> Station" would be wrong for them. The
   label must be the stop's own name.
-- Three catalogue rows point at stop ids that are absent from the stops table (a second Hornsby id, a second Mona Vale id and
-  West Ryde). Such a station has no coordinates, so it can never be the nearest, and it can never pre-fill a trip start.
+- Two catalogue rows point at stop ids that are absent from the stops table (a second Hornsby id and a second Mona Vale id).
+  Their stations resolve through their other id. West Ryde was a third until the bundled data carried the station's own id
+  again; a station with no id in the table has no coordinates, is never the nearest and never pre-fills a trip start.
 - One station maps to many car parks and one car park can serve several stop ids. `groupIntoStations` already resolves this
   with a union find. The Intro reuses it and does not group again.
 
@@ -2356,7 +2357,7 @@ Evidence that comes from private analytics is shown to the owner in the message 
 
 | Decision | Source (data field or parsed text) | Checked against | Reliable |
 |---|---|---|---|
-| Nearest station (IA2, IA3) | Data: the device fix and each station's stop coordinates from the stops table | 14 named stations against the 42-row default catalogue | Partly. Three catalogue rows have no coordinates and can never be nearest |
+| Nearest station (IA2, IA3) | Data: the device fix and each station's stop coordinates from the stops table | 14 named stations against the 42-row default catalogue | Yes. Every station in the catalogue resolves to coordinates |
 | Suggested stops (IA5) | Data: stop ids from the stops table | Private evidence, shown to the owner in the message that introduces this ERD | To confirm against the table |
 | Start pre-fill (IA6) | Data: the catalogue `stopId` resolved in the stops table | All 42 default rows: three unresolved, seven bus stops | Partly. The rule falls back to no pre-fill |
 | Finish button (IA7) | App state only | The state table in section 7 | Yes |

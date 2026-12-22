@@ -791,8 +791,8 @@ State survival and lifecycle:
   spmForKmp 1.9.7, which is already on main.
 
 Branch 12, the one-time suggestion. Pure tables first (`ParkRideSuggestionRulesTest`, 22), then the real stations table
-(`ParkRideSuggestionRealStationsTest`, 7: Tallawong, Kellyville, Town Hall, Central, Parramatta, Ashfield at 8 km and a West Ryde with no
-coordinates), the radius guard (`ParkRideSuggestionRadiusTest`, 7), the shared add (`ParkRideStationAdderTest`, 7, and two more in
+(`ParkRideSuggestionRealStationsTest`, 7: Tallawong, Kellyville, Town Hall, Central, Parramatta, Ashfield at 8 km and West
+Ryde), the radius guard (`ParkRideSuggestionRadiusTest`, 7), the shared add (`ParkRideStationAdderTest`, 7, and two more in
 `AddParkRideViewModelTest` for the picker), the ViewModel on the canonical fakes (`ParkRideSuggestionViewModelTest`, 25), the button
 placement rule (`SuggestionActionsLayoutTest`, 2) and the stack key (`HomeStackOrderTest`, 2 more). Robolectric on real nodes
 (`ParkRideSuggestionCardLayoutTest`, 14, at 411 dp, 320 dp at 200% text and 840 dp): beside or stacked with the primary on top, whole

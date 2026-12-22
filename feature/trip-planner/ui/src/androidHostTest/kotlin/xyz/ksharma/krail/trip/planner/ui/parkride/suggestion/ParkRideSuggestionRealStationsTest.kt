@@ -69,13 +69,9 @@ class ParkRideSuggestionRealStationsTest {
     }
 
     @Test
-    fun `a station with no coordinates is never the suggestion`() {
-        val unresolved = stations.filter { it.position == null }.map { it.stationName }
-        val atWestRyde = LatLng(-33.8064, 151.0906)
-
-        // West Ryde has no coordinates in the table today, so standing on it still offers the next nearest.
-        assertEquals(listOf("West Ryde"), unresolved)
-        assertEquals("Lindfield Village Green", suggested(atWestRyde, radiusKm = 20.0))
+    fun `a rider at West Ryde is offered West Ryde`() {
+        // It was never offered while the bundled data carried its bus stop's id in place of the station's.
+        assertEquals("West Ryde", suggested(LatLng(-33.8064, 151.0906)))
     }
 
     private companion object {

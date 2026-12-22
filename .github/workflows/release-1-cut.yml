@@ -2,7 +2,11 @@ name: "1. Cut Release Branch"
 
 # Manual workflow to kick off a release cycle.
 #
-# Reads the current versionName from main's build.gradle.kts and:
+# First asks the live NSW API about every bundled station (scripts/check_station_ids.py) and refuses to
+# cut a release with a station whose departure board would open empty, or with a stops data update
+# still waiting to merge.
+#
+# Then reads the current versionName from main's build.gradle.kts and:
 #   1. Creates prod/{version} from the base branch
 #   2. Immediately bumps versionName on main to the next version
 #      so development on main is always ahead of what's in the release branch.
@@ -26,9 +30,47 @@ on:
         description: 'Version to set on main after cutting (e.g. 1.20.0). Leave blank to auto-increment minor.'
         required: false
         type: string
+      skip-station-check:
+        description: 'Cut without the live station check. Only for an NSW API outage or a line that is closed.'
+        required: false
+        default: false
+        type: boolean
 
 jobs:
+  station-check:
+    name: Every bundled station answers
+    if: ${{ !inputs.skip-station-check }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: Firebase
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.base-branch }}
+
+      - name: No stops data update is stuck
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          STUCK=$(gh pr list --label auto-generated-gtfs --state open --json number,createdAt \
+            --jq '[.[] | select((now - (.createdAt | fromdateiso8601)) > 86400) | "#\(.number)"] | join(", ")')
+          if [ -n "$STUCK" ]; then
+            echo "::error::Stops data update ${STUCK} has been open for over a day. Merge or close it first, or this release ships old stops."
+            exit 1
+          fi
+
+      - name: Ask the live NSW API about every station
+        env:
+          ANDROID_NSW_TRANSPORT_API_KEY: ${{ secrets.ANDROID_NSW_TRANSPORT_API_KEY }}
+        run: python3 scripts/check_station_ids.py
+
   create-release-branch:
+    needs: station-check
+    # A skipped check would skip this job too, so say when it may run.
+    if: ${{ !cancelled() && (needs.station-check.result == 'success' || inputs.skip-station-check) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -12,12 +12,14 @@ import xyz.ksharma.krail.io.gtfs.nswstops.StopsManager.Companion.MINIMUM_REQUIRE
 import xyz.ksharma.krail.sandook.Sandook
 import xyz.ksharma.krail.sandook.SandookPreferences
 import xyz.ksharma.krail.sandook.SandookPreferences.Companion.NSW_STOPS_VERSION
+import xyz.ksharma.krail.sandook.SavedStopsSandook
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.TimeSource
 
 internal class NswStopsManager(
     private val ioDispatcher: CoroutineDispatcher,
     private val sandook: Sandook,
+    private val savedStops: SavedStopsSandook,
     private val preferences: SandookPreferences,
     // The bundled file is the only thing a test cannot reach, so it is the one seam.
     private val readStopsBytes: suspend () -> ByteArray = { Res.readBytes("files/NSW_STOPS.pb") },
@@ -94,12 +96,17 @@ internal class NswStopsManager(
     /**
      * The clear is inside the transaction on purpose: committed on its own it empties the table
      * for the whole insert, and a failed insert would leave it empty for good.
+     *
+     * Bus stops that carry a station's exact name are left out, because a rider cannot tell the two
+     * apart in search and only the station has the trains. What riders already saved against one is
+     * moved to the station in the same transaction. See [stationIdBySameNameStopId].
      */
     private fun replaceStopsInTransaction(decoded: NswStopList) {
+        val stationIdByStopId = stationIdBySameNameStopId(decoded.nswStops)
         sandook.insertTransaction {
             sandook.clearNswStopsTable()
             sandook.clearNswProductClassTable()
-            decoded.nswStops.forEach { nswStop ->
+            decoded.nswStops.filterNot { it.stopId in stationIdByStopId }.forEach { nswStop ->
                 sandook.insertNswStop(
                     stopId = nswStop.stopId,
                     stopName = nswStop.stopName,
@@ -114,7 +121,8 @@ internal class NswStopsManager(
                     )
                 }
             }
-            log("Inserted ${decoded.nswStops.size} stops into the database.")
+            savedStops.repointSavedStops(WRONGLY_SHIPPED_STATION_IDS + stationIdByStopId)
+            log("Inserted ${decoded.nswStops.size - stationIdByStopId.size} stops into the database.")
         }
     }
 }

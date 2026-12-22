@@ -14,10 +14,12 @@ import xyz.ksharma.krail.sandook.RealNswParkRideSandook
 import xyz.ksharma.krail.sandook.RealNswStopsSandook
 import xyz.ksharma.krail.sandook.RealSandook
 import xyz.ksharma.krail.sandook.RealSandookPreferences
+import xyz.ksharma.krail.sandook.RealSavedStopsSandook
 import xyz.ksharma.krail.sandook.RealUserLifecycleStore
 import xyz.ksharma.krail.sandook.Sandook
 import xyz.ksharma.krail.sandook.SandookDriverFactory
 import xyz.ksharma.krail.sandook.SandookPreferences
+import xyz.ksharma.krail.sandook.SavedStopsSandook
 import xyz.ksharma.krail.sandook.UserLifecycleStore
 import xyz.ksharma.krail.sandook.db.KrailSandook
 
@@ -78,6 +80,12 @@ val sandookModule = module {
 
     single<NswStopsSandook> {
         RealNswStopsSandook(
+            sandook = get<KrailSandook>(),
+        )
+    }
+
+    single<SavedStopsSandook> {
+        RealSavedStopsSandook(
             sandook = get<KrailSandook>(),
         )
     }

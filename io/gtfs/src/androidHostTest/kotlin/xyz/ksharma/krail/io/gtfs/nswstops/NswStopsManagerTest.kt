@@ -1,9 +1,12 @@
 package xyz.ksharma.krail.io.gtfs.nswstops
 
+import app.krail.kgtfs.proto.NswStop
+import app.krail.kgtfs.proto.NswStopList
 import xyz.ksharma.krail.core.testing.coroutines.KrailTestScope
 import xyz.ksharma.krail.core.testing.coroutines.krailRunTest
 import xyz.ksharma.krail.core.testing.fakes.FakeSandook
 import xyz.ksharma.krail.core.testing.fakes.FakeSandookPreferences
+import xyz.ksharma.krail.core.testing.fakes.FakeSavedStopsSandook
 import xyz.ksharma.krail.io.gtfs.seedCurrentStops
 import xyz.ksharma.krail.io.gtfs.seedStops
 import xyz.ksharma.krail.io.gtfs.stopListBytes
@@ -20,12 +23,14 @@ class NswStopsManagerTest {
 
     private val sandook = FakeSandook()
     private val preferences = FakeSandookPreferences()
+    private val savedStops = FakeSavedStopsSandook()
     private var reads = 0
     private var bytes: suspend () -> ByteArray = { stopListBytes("A", "B", "C") }
 
     private fun KrailTestScope.manager() = NswStopsManager(
         ioDispatcher = ioDispatcher,
         sandook = sandook,
+        savedStops = savedStops,
         preferences = preferences,
         readStopsBytes = {
             reads++
@@ -86,9 +91,54 @@ class NswStopsManagerTest {
     }
 
     @Test
+    fun `a bus stop with a station's exact name is not stored and what was saved against it moves`() = krailRunTest {
+        bytes = {
+            NswStopList.ADAPTER.encode(
+                NswStopList(
+                    nswStops = listOf(
+                        stop("STATION", "Any Station", isParent = null),
+                        stop("BUS", "Any Station", isParent = false),
+                        stop("STAND", "Any Station, Stand A", isParent = false),
+                    ),
+                ),
+            )
+        }
+
+        assertTrue(manager().insertStops().isSuccess)
+
+        assertEquals(setOf("STATION", "STAND"), storedIds("STATION", "BUS", "STAND"))
+        assertEquals(listOf(WRONGLY_SHIPPED_STATION_IDS + ("BUS" to "STATION")), savedStops.repointCalls)
+    }
+
+    @Test
+    fun `a station is stored as a parent and a stand as a child`() = krailRunTest {
+        bytes = {
+            NswStopList.ADAPTER.encode(
+                NswStopList(nswStops = listOf(stop("P", "Parent", null), stop("C", "Parent, Stand A", false))),
+            )
+        }
+
+        manager().insertStops()
+
+        assertEquals(
+            mapOf("P" to null, "C" to 0L),
+            sandook.selectStopsByIds(listOf("P", "C")).associate { it.stopId to it.isParent },
+        )
+    }
+
+    @Test
     fun `cancellation is rethrown and not reported as a failed insert`() = krailRunTest {
         bytes = { throw CancellationException("stop") }
 
         assertFailsWith<CancellationException> { manager().insertStops() }
     }
+
+    private fun stop(id: String, name: String, isParent: Boolean?) = NswStop(
+        stopId = id,
+        stopName = name,
+        lat = -33.8,
+        lon = 151.0,
+        productClass = listOf(1),
+        isParent = isParent,
+    )
 }

@@ -20,6 +20,10 @@ INSERT OR REPLACE INTO RecentSearchLocations(
 )
 VALUES (?, ?, ?, ?, ?, datetime('now'));
 
+-- OR REPLACE: when the new id is already a recent, the two become one row.
+repointRecentSearchLocation:
+UPDATE OR REPLACE RecentSearchLocations SET locationId = :newStopId WHERE locationId = :oldStopId;
+
 selectRecentSearchLocations:
 SELECT locationId, displayName, kind, addressType, productClasses, timestamp
 FROM RecentSearchLocations

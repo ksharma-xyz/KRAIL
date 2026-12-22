@@ -19,6 +19,7 @@ val gtfsModule = module {
         NswStopsManager(
             ioDispatcher = get(named(IODispatcher)),
             sandook = get(),
+            savedStops = get(),
             preferences = get(),
         )
     }

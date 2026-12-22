@@ -12,5 +12,6 @@ V22180 # Southern Cross Station: interstate train, no NSW departures
 2795999 # Raglan Bus: train replacement coach stop, not served now
 2110112 # Clarke Road: ferry replacement stop, not served now
 20007 # Garden Island Wharf: no regular ferry calls here now
-202973 # Rose Bay Public Wharf: second wharf at Rose Bay, the board is on Rose Bay Wharf 20291
 2000468 # Walsh Bay Wharf: new wharf in the feed, no ferry calls here yet
+2000257 # Central Grand Concourse Light Rail: one-platform end of the line, NSW has only Central Station above it
+220363 # Dulwich Hill Light Rail: one-platform end of the line, NSW has only Dulwich Hill Station above it

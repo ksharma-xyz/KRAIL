@@ -76,6 +76,18 @@ class StationLedgerTest {
     }
 
     @Test
+    fun `a light rail stop saved as one platform moves to the whole stop`() {
+        val moved = stationIdBySameNameStopId(bundled)
+
+        assertEquals("203755", moved["203781"], "Glebe, which only had trams to Central")
+        assertEquals("2300133", moved["2300123"], "Civic in Newcastle")
+        assertEquals(
+            LIGHT_RAIL_STOPS_WITH_A_PLATFORM_ID,
+            moved.values.count { ledger.getValue(it).endsWith("Light Rail") },
+        )
+    }
+
+    @Test
     fun `the check catches the West Ryde mistake, a demoted station and a renamed one`() {
         val broken = bundled.mapNotNull { stop ->
             when (stop.stopId) {
@@ -95,5 +107,6 @@ class StationLedgerTest {
 
     private companion object {
         const val MINIMUM_STATIONS = 450
+        const val LIGHT_RAIL_STOPS_WITH_A_PLATFORM_ID = 26
     }
 }

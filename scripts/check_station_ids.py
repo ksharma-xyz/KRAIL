@@ -9,8 +9,9 @@ months. This check fails on that.
 
 A stop FAILS when
   - it has no departures and the API does not know the id as a stop of its own, or
-  - it is a train or metro stop and the API says the id belongs to another stop, so the board would
-    show that stop's buses without the trains.
+  - it is a train, metro or light rail stop and the API says the id belongs to another stop. The id is
+    then one part of that stop, so the board shows buses without the trains, or trams one way only.
+A ferry wharf may have an id inside a bigger stop: every ferry there still leaves from it.
 A stop with no departures whose id is right (a closed line, a wharf out of season) is only a warning.
 
 Bus stops are left out. One in five has no departures on a school holiday with a perfectly good id, so
@@ -46,7 +47,7 @@ URL = (
 )
 TRAIN, METRO, LIGHT_RAIL, FERRY = 1, 2, 4, 9
 CHECKED_MODES = {TRAIN, METRO, LIGHT_RAIL, FERRY}
-RAIL_MODES = {TRAIN, METRO}
+RAIL_MODES = {TRAIN, METRO, LIGHT_RAIL}
 SECONDS_BETWEEN_CALLS = 0.25  # the NSW key allows five a second
 ATTEMPTS = 4
 MAX_UNANSWERED = 5
@@ -163,7 +164,9 @@ def self_test():
         ("Gerringong shipped as its bus stop, buses only", ("253476", {1, 5}, 31, ["253420"]), "fail"),
         ("West Ryde", ("211420", {1, 5}, 40, ["211420"]), "ok"),
         ("an id the API has never heard of", ("1", {9}, 0, []), "fail"),
-        ("a light rail platform standing for its stop", ("203781", {4}, 40, ["203755"]), "ok"),
+        ("Glebe Light Rail shipped as one platform", ("203781", {4}, 40, ["203755"]), "fail"),
+        ("Glebe Light Rail", ("203755", {4}, 40, ["203755"]), "ok"),
+        ("a wharf inside a bigger stop", ("20883", {9}, 34, ["208899"]), "ok"),
         ("a station with no trains tonight", ("200060", {1}, 0, ["200060"]), "warn"),
     ]
     wrong = [name for name, args, expected in cases if judge(*args)[0] != expected]
@@ -223,7 +226,7 @@ def main():
     if no_longer_needed:
         print(f"\nIn {EXCEPTIONS_PATH} but fine or gone now, consider removing: {', '.join(no_longer_needed)}")
     if failed:
-        print("\nThese boards open empty or without their trains. Fix the stop in KRAIL-GTFS, not here.")
+        print("\nThese boards open empty or with departures missing. Fix the stop in KRAIL-GTFS, not here.")
         return 1
     if unanswered:
         print("\nSome stops were not checked. Run it again.")

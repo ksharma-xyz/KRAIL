@@ -8,7 +8,7 @@ G50001|Adelaide Central Bus Station, Franklin St
 252710|Albion Park Station
 26401|Albury Station
 222020|Allawah Station
-220366|Arlington Light Rail
+220322|Arlington Light Rail
 23501|Armidale Station
 220520|Arncliffe Station
 206410|Artarmon Station
@@ -21,7 +21,7 @@ G50001|Adelaide Central Bus Station, Franklin St
 20414|Balmain East Wharf
 20411|Balmain West Wharf
 20413|Balmain Wharf
-200937|Bank Street Light Rail
+200952|Bank Street Light Rail
 221610|Banksia Station
 220010|Bankstown Station
 200046|Barangaroo Station
@@ -81,7 +81,7 @@ G3353|Canberra Airport
 26041|Canberra Station
 216610|Canley Vale Station
 219320|Canterbury Station
-2000255|Capitol Square Light Rail
+2000200|Capitol Square Light Rail
 228520|Cardiff Station
 222910|Caringbah Station
 2118249|Carlingford Light Rail
@@ -90,7 +90,6 @@ G3353|Canberra Airport
 24701|Casino Station
 2154391|Castle Hill Station
 217030|Casula Station
-2000257|Central Grand Concourse Light Rail
 200060|Central Station
 206710|Chatswood Station
 211920|Cheltenham Station
@@ -101,7 +100,7 @@ G3353|Canberra Airport
 20462|Chiswick Wharf
 2150135|Church Street Light Rail
 200020|Circular Quay
-2300123|Civic Light Rail
+2300133|Civic Light Rail
 275630|Clarendon Station
 214230|Clyde Station
 250850|Coalcliff Station
@@ -114,7 +113,7 @@ G17569|Cobram Station
 213810|Concord West Station
 28772|Condobolin Station
 250030|Coniston Station
-2000262|Convention Centre Light Rail
+2000204|Convention Centre Light Rail
 27011|Coolamon Station
 25901|Cootamundra Station
 251820|Corrimal Station
@@ -122,7 +121,7 @@ G17569|Cobram Station
 20901|Cremorne Point Wharf
 250520|Cringila Station
 223020|Cronulla Station
-2300125|Crown Street Light Rail
+2300134|Crown Street Light Rail
 206516|Crows Nest Station
 213210|Croydon Station
 26601|Culcairn Station
@@ -137,8 +136,7 @@ G17569|Cobram Station
 256910|Douglas Park Station
 20471|Drummoyne Wharf
 28301|Dubbo Station
-220364|Dulwich Grove Light Rail
-220363|Dulwich Hill Light Rail
+220355|Dulwich Grove Light Rail
 220310|Dulwich Hill Station
 211753|Dundas Light Rail
 242010|Dungog Station
@@ -156,7 +154,7 @@ G17569|Cobram Station
 28771|Euabalong West Station
 24411|Eungai Station
 257930|Exeter Station
-2000264|Exhibition Centre Light Rail
+2000203|Exhibition Centre Light Rail
 216510|Fairfield Station
 251910|Fairy Meadow Station
 228330|Fassifern Station
@@ -166,7 +164,7 @@ G17569|Cobram Station
 200066|Gadigal Station
 253420|Gerringong Station
 28311|Geurie Station
-203781|Glebe Light Rail
+203755|Glebe Light Rail
 277310|Glenbrook Station
 216710|Glenfield Station
 24221|Gloucester Station
@@ -190,7 +188,7 @@ G17569|Cobram Station
 25871|Harden Station
 215010|Harris Park Station
 208310|Hawkesbury River Station
-2040111|Hawthorne Light Rail
+204091|Hawthorne Light Rail
 2000168|Haymarket Light Rail
 277910|Hazelbrook Station
 223320|Heathcote Station
@@ -202,7 +200,7 @@ G17569|Cobram Station
 2154392|Hills Showground Station
 217310|Holsworthy Station
 214010|Homebush Station
-2300107|Honeysuckle Light Rail
+2300130|Honeysuckle Light Rail
 207720|Hornsby Station
 211158|Huntleys Point Wharf
 219310|Hurlstone Park Station
@@ -212,8 +210,8 @@ G17569|Cobram Station
 28782|Ivanhoe Station
 222620|Jannali Station
 G26001|John James Hospital, Strickland Cr
-200939|John Street Square Light Rail
-203779|Jubilee Park Light Rail
+200948|John Street Square Light Rail
+203756|Jubilee Park Light Rail
 26631|Junee Station
 203294|Juniors Kingsford Light Rail
 278020|Katoomba Station
@@ -241,15 +239,15 @@ G26001|John James Hospital, Strickland Cr
 275030|Lapstone Station
 278310|Lawson Station
 27051|Leeton Station
-2040113|Leichhardt North Light Rail
+204090|Leichhardt North Light Rail
 216310|Leightonfield Station
 217933|Leppington Station
 256010|Leumeah Station
 278010|Leura Station
 204920|Lewisham Station
-204993|Lewisham West Light Rail
+204950|Lewisham West Light Rail
 214110|Lidcombe Station
-2040101|Lilyfield Light Rail
+204089|Lilyfield Light Rail
 277820|Linden Station
 207010|Lindfield Station
 225070|Lisarow Station
@@ -269,7 +267,7 @@ G26001|John James Hospital, Strickland Cr
 232020|Maitland Station
 209573|Manly Wharf
 214820|Marayong Station
-2040109|Marion Light Rail
+204092|Marion Light Rail
 220410|Marrickville Station
 200030|Martin Place Station
 242050|Martins Creek Station
@@ -318,7 +316,7 @@ G17976|Mildura Station
 27001|Narrandera Station
 220920|Narwee Station
 20891|Neutral Bay Wharf
-2300129|Newcastle Beach Light Rail
+2300136|Newcastle Beach Light Rail
 229310|Newcastle Interchange Station
 204210|Newtown Station
 2151158|Ngara Light Rail
@@ -338,7 +336,7 @@ G17976|Mildura Station
 28001|Orange Station
 250830|Otford Station
 225810|Ourimbah Station
-2000253|Paddy's Markets Light Rail
+2000202|Paddy's Markets Light Rail
 221110|Padstow Station
 246374|Palmers Island Public School, Yamba Rd
 221310|Panania Station
@@ -361,13 +359,13 @@ G17976|Mildura Station
 2150149|Prince Alfred Square Light Rail
 219610|Punchbowl Station
 207310|Pymble Station
-200943|Pyrmont Bay Light Rail
+200946|Pyrmont Bay Light Rail
 200910|Pyrmont Bay Wharf
 2000171|QVB Light Rail
 276310|Quakers Hill Station
 2620338|Queanbeyan Bus Interchange
 26201|Queanbeyan Station
-2300127|Queens Wharf Light Rail
+2300135|Queens Wharf Light Rail
 23431|Quirindi Station
 2031167|Randwick Light Rail
 201510|Redfern Station
@@ -387,7 +385,7 @@ G16969|Robinvale Station
 2155383|Rouse Hill Station
 G13307|Royal Adelaide Hospital, North Tce
 202158|Royal Randwick Light Rail
-203839|Rozelle Bay Light Rail
+203817|Rozelle Bay Light Rail
 2790128|Rydal Station
 21151|Rydalmere Wharf
 230430|Sandgate Station
@@ -426,13 +424,13 @@ G13307|Royal Adelaide Hospital, North Tce
 20883|Taronga Zoo Wharf
 232220|Tarro Station
 225020|Tascott Station
-2040107|Taverners Hill Light Rail
+204093|Taverners Hill Light Rail
 232030|Telarah Station
 211750|Telopea Light Rail
 204430|Tempe Station
 228420|Teralba Station
 26551|The Rock Station
-200941|The Star Light Rail
+200947|The Star Light Rail
 251550|Thirroul Station
 212010|Thornleigh Station
 232240|Thornton Station
@@ -463,7 +461,7 @@ G13307|Royal Adelaide Hospital, North Tce
 20356|Wangaratta Station
 2031157|Wansey Road Light Rail
 230420|Warabrook Station
-220368|Waratah Mills Light Rail
+220320|Waratah Mills Light Rail
 230410|Waratah Station
 225930|Warnervale Station
 207420|Warrawee Station
@@ -476,7 +474,7 @@ G13307|Royal Adelaide Hospital, North Tce
 206020|Waverton Station
 28202|Wellington Station
 278210|Wentworth Falls Station
-200935|Wentworth Park Light Rail
+200953|Wentworth Park Light Rail
 214520|Wentworthville Station
 274710|Werrington Station
 23411|Werris Creek Station

@@ -3,7 +3,8 @@ package xyz.ksharma.krail.io.gtfs.nswstops
 import app.krail.kgtfs.proto.NswStop
 
 /**
- * Child stops named exactly like a parent stop, each to that parent's id.
+ * Child stops named exactly like a parent stop, each to that parent's id: a bus stop beside its
+ * station, or one platform of a light rail stop.
  *
  * NSW has bus stops with a station's own name: `211425` and `211420` are both "West Ryde Station",
  * and only `211420` has the trains. A stand or platform never lands here, because its name says so
@@ -36,4 +37,5 @@ internal val WRONGLY_SHIPPED_STATION_IDS: Map<String, String> = mapOf(
     "253476" to "253420", // Gerringong Station
     "257963" to "257940", // Marulan Station
     "2765253" to "276510", // Riverstone Station
+    "202973" to "20291", // Rose Bay Public Wharf, the same wharf as Rose Bay Wharf
 )

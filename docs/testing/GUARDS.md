@@ -280,7 +280,8 @@ script is what decides an id is right; the test holds later data to what the scr
 
 When a data PR fails `StationLedgerTest`, check out its branch and run the script:
 
-1. It reports the station as wrong: the data is wrong. Fix it in KRAIL-GTFS, not in the list.
+1. It reports the station as wrong: the data is wrong. Fix it in KRAIL-GTFS, not in the list. For a
+   light rail stop that is one platform, add it to `LightRailStopFilter` there.
 2. It passes: NSW changed the stop. Run it with `--write-ledger` and push the new list to that PR. If
    the old id shipped to riders, also add it to `WRONGLY_SHIPPED_STATION_IDS` in `StationIds.kt` so
    their saved trips move.

@@ -264,7 +264,11 @@ private fun DepartureBoardDeparturesSection(
         // show inline loader above any upcoming departures.
         showPrevious && (state.isPreviousLoading || previousRequested) -> {
             DepartureBoardLoadingContent()
-            UpcomingDeparturesOrEmpty(filteredDepartures = filteredDepartures, maxItems = maxItems)
+            UpcomingDeparturesOrEmpty(
+                filteredDepartures = filteredDepartures,
+                hasUnfilteredDepartures = state.departures.isNotEmpty(),
+                maxItems = maxItems,
+            )
         }
 
         // Previous fetched but none match the current filter —
@@ -276,7 +280,11 @@ private fun DepartureBoardDeparturesSection(
                 color = departureSecondaryText(),
                 modifier = Modifier.padding(horizontal = dim.spacingXL, vertical = dim.spacingL),
             )
-            UpcomingDeparturesOrEmpty(filteredDepartures = filteredDepartures, maxItems = maxItems)
+            UpcomingDeparturesOrEmpty(
+                filteredDepartures = filteredDepartures,
+                hasUnfilteredDepartures = state.departures.isNotEmpty(),
+                maxItems = maxItems,
+            )
         }
 
         // Previous + upcoming combined as one unified list with date labels.
@@ -296,10 +304,12 @@ private fun DepartureBoardDeparturesSection(
 @Composable
 private fun UpcomingDeparturesOrEmpty(
     filteredDepartures: ImmutableList<StopDeparture>,
+    hasUnfilteredDepartures: Boolean,
     maxItems: Int?,
 ) {
     when {
-        filteredDepartures.isEmpty() -> DepartureBoardEmptyContent(hasActiveFilter = true)
+        // The line filter is only to blame when the stop has departures for it to hide.
+        filteredDepartures.isEmpty() -> DepartureBoardEmptyContent(hasActiveFilter = hasUnfilteredDepartures)
         else -> DepartureRowList(departures = filteredDepartures, maxItems = maxItems)
     }
 }

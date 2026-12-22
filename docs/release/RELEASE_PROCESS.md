@@ -56,8 +56,12 @@ release branch was cut). Just go to **Actions → 1. Cut Release Branch → Run 
 |---|---|
 | Base branch | `main` (default) |
 | Next version | *(leave blank)* auto-increments minor: `1.20.0` |
+| Skip station check | *(leave off)* |
 
 This workflow:
+- Asks the live NSW API about every bundled train, metro, light rail and ferry stop, and stops here if
+  a station's departure board would open empty or a stops data PR has been open for over a day. Run
+  the same check any time with `python3 scripts/check_station_ids.py`
 - Reads `versionName` from `main`'s `build.gradle.kts` (e.g. `1.19.0`)
 - Creates and pushes `prod/1.19.0`
 - Immediately bumps `versionName` on `main` to `1.20.0` (commit tagged `[skip ci]`)
@@ -214,6 +218,7 @@ release cycle starts from `main`.
 
 - [ ] Latest RC has been installed from Google Play Internal and validated
 - [ ] Latest TestFlight build validated on iOS
+- [ ] The station check passed in **1. Cut Release Branch**, or `python3 scripts/check_station_ids.py` was run by hand
 - [ ] All required commits are on `prod/{version}` (no pending fixes)
 - [ ] Draft release notes reviewed (regenerated on every RC, so finalise edits just before publishing)
 

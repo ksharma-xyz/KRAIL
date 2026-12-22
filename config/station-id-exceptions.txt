@@ -1,0 +1,16 @@
+# Stops scripts/check_station_ids.py finds wrong and does not fail on: stopId # name: reason.
+# An entry hides an empty board from the release check, so it needs a reason a rider would accept.
+G2664 # Canberra Hospital, Gilmore Cr: coach stop in the regional train feed, outside NSW
+60041 # Perth Station: interstate train, no NSW departures
+V22180 # Southern Cross Station: interstate train, no NSW departures
+252910 # Dunmore Station: closed station the feed still lists
+257129 # Buxton Bus: train replacement coach stop, its board has the coaches
+257165 # Couridjah Bus: train replacement coach stop, its board has the coaches
+257225 # Thirlmere Bus: train replacement coach stop, its board has the coaches
+2577146 # Robertson Bus: train replacement coach stop, its board has the coaches
+2577209 # Ranelagh House Bus: train replacement coach stop, not known to the departures API
+2795999 # Raglan Bus: train replacement coach stop, not served now
+2110112 # Clarke Road: ferry replacement stop, not served now
+20007 # Garden Island Wharf: no regular ferry calls here now
+202973 # Rose Bay Public Wharf: second wharf at Rose Bay, the board is on Rose Bay Wharf 20291
+2000468 # Walsh Bay Wharf: new wharf in the feed, no ferry calls here yet

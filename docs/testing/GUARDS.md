@@ -269,7 +269,23 @@ vacuously. Several guards here carry that pattern; copy it into any new one.
 | `TransportModeContrastTest` | `:feature:trip-planner:ui` | every transport-mode colour clears AA for UI components against both surfaces | in-file, 5 entries with measured ratios | **yes** |
 | `NswTransportLineContrastTest` | `:feature:trip-planner:ui` | every NSW line colour passes on at least one surface and is never failing on both; plus a **surface-token drift guard** asserting the light surface stays near-white and the dark one near-black | in-file `officialNswExceptions`, 5 entries | no — and the set is duplicated across two test methods |
 | `DeviceMatrixAdoptionGuardTest` | `:core:testing` | every top level `@Composable fun XxxScreen(` in a `*/ui/src/commonMain` source set has a host test that calls `forEachDeviceProfile(screen = "XxxScreen")`, which runs it on every profile of [`DEVICE_PROFILES.md`](DEVICE_PROFILES.md); a matrix test that names a `*Screen` that does not exist fails too. It also fails if it finds fewer than 10 screens or no matrix call, so a broken scan is loud | [`config/device-matrix-baseline.txt`](../../config/device-matrix-baseline.txt), 9 entries, `Screen # reason` | **yes**, both ways (screen deleted, or screen now covered), and an entry with no reason fails |
+| `StationLedgerTest` | `:io:gtfs` | every stop in `config/station-ids.txt` is in the bundled stops with the same id and name, as a parent; no two stations a rider can find share a name; saved trips are only moved to checked stations | none, see [Station ids](#station-ids) | n/a |
 | `DeviceProfilesDocTest` | `:core:testing` | the geometry table and the inset table in [`DEVICE_PROFILES.md`](DEVICE_PROFILES.md) name exactly the profiles in `DeviceProfiles.all` | the doc tables are the register | **yes**, both directions |
+
+### Station ids
+
+`StationLedgerTest` runs on every PR, the automated stops data PRs included, and needs no network.
+`scripts/check_station_ids.py` asks the live NSW API and runs before a release branch is cut. The
+script is what decides an id is right; the test holds later data to what the script saw.
+
+When a data PR fails `StationLedgerTest`, check out its branch and run the script:
+
+1. It reports the station as wrong: the data is wrong. Fix it in KRAIL-GTFS, not in the list.
+2. It passes: NSW changed the stop. Run it with `--write-ledger` and push the new list to that PR. If
+   the old id shipped to riders, also add it to `WRONGLY_SHIPPED_STATION_IDS` in `StationIds.kt` so
+   their saved trips move.
+
+`config/station-id-exceptions.txt` lists the few stops the script may find wrong, each with a reason.
 
 The contrast guards share their thresholds from
 [`ContrastAnalyzer.kt`](../../taj/src/commonMain/kotlin/xyz/ksharma/krail/taj/contrast/ContrastAnalyzer.kt)

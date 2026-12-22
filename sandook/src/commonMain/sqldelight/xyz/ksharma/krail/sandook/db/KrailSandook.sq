@@ -40,6 +40,12 @@ ORDER BY sort_order ASC, timestamp DESC;
 updateSavedTripSortOrder:
 UPDATE SavedTrip SET sort_order = ? WHERE tripId = ?;
 
+-- Moves a saved trip to other stop ids in place, keeping its position and timestamp.
+repointSavedTrip:
+UPDATE SavedTrip
+SET tripId = :newTripId, fromStopId = :fromStopId, toStopId = :toStopId
+WHERE tripId = :oldTripId;
+
 selectTripById:
 SELECT * FROM SavedTrip
 WHERE tripId = ?;

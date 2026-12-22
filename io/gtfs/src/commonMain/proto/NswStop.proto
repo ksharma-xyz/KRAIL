@@ -18,15 +18,14 @@ message NswStop {
 
   // Indicates if this stop is a parent stop.
   //
-  // Proto3 semantics:
-  // - Bool fields default to false in generated code.
-  // - Presence can be used to distinguish "not set" from an explicitly set value.
+  // `optional` is what keeps "absent" apart from "explicitly false" in the generated code.
+  // Without it both read as false and every station looks like a child stop.
   //
   // Application logic (for this project):
   // - Field not set (absent)       => treat as parent stop
   // - Field explicitly set to true => parent stop
   // - Field explicitly set to false => child stop (e.g., specific platform/stand)
-  bool isParent = 6;
+  optional bool isParent = 6;
 }
 
 message NswStopList {

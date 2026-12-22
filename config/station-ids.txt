@@ -1,0 +1,510 @@
+# Every train, metro, light rail and ferry stop the app bundles: stopId|stopName.
+# StationLedgerTest fails when a stops data update drops, renames or changes the id of one of these.
+# Do not edit by hand: python3 scripts/check_station_ids.py --write-ledger
+20461|Abbotsford Wharf
+233610|Aberdeen Station
+228920|Adamstown Station
+G50001|Adelaide Central Bus Station, Franklin St
+252710|Albion Park Station
+26401|Albury Station
+222020|Allawah Station
+220366|Arlington Light Rail
+23501|Armidale Station
+220520|Arncliffe Station
+206410|Artarmon Station
+213110|Ashfield Station
+207730|Asquith Station
+214410|Auburn Station
+251540|Austinmer Station
+228310|Awaba Station
+2478673|Ballina Bus Interchange, Tamar St
+20414|Balmain East Wharf
+20411|Balmain West Wharf
+20413|Balmain Wharf
+200937|Bank Street Light Rail
+221610|Banksia Station
+220010|Bankstown Station
+200046|Barangaroo Station
+2000441|Barangaroo Wharf
+220710|Bardwell Park Station
+257420|Bargo Station
+279538|Bathurst Station
+211910|Beecroft Station
+G310035|Beenleigh Station
+G5511|Belconnen Interchange
+278620|Bell Station
+2153478|Bella Vista Station
+251810|Bellambi Station
+23971|Bellata Station
+219210|Belmore Station
+20295|Benalla Station
+2151155|Benaud Oval Light Rail
+214120|Berala Station
+232230|Beresfield Station
+208110|Berowra Station
+253510|Berry Station
+220910|Beverly Hills Station
+220720|Bexley North Station
+20412|Birchgrove Wharf
+214320|Birrong Station
+278510|Blackheath Station
+214810|Blacktown Station
+203771|Blackwattle Bay Wharf
+277410|Blaxland Station
+27991|Blayney Station
+23821|Boggabri Station
+254110|Bomaderry (Nowra) Station
+253320|Bombo Station
+202210|Bondi Junction Station
+228410|Booragul Station
+257610|Bowral Station
+233510|Branxton Station
+283914|Brewarrina Central
+2000177|Bridge Street Light Rail
+40001|Brisbane Station
+229210|Broadmeadow Station
+20030|Broadmeadows Station
+28801|Broken Hill Station
+278410|Bullaburra Station
+251610|Bulli Station
+257810|Bundanoon Station
+26211|Bungendore Station
+257620|Burradoo Station
+2577242|Burrawang Public School, Hoddle St
+213410|Burwood Station
+248149|Byron Bay Interchange
+21371|Cabarita Wharf
+216620|Cabramatta Station
+256020|Campbelltown Station
+219410|Campsie Station
+G3353|Canberra Airport
+26041|Canberra Station
+216610|Canley Vale Station
+219320|Canterbury Station
+2000255|Capitol Square Light Rail
+228520|Cardiff Station
+222910|Caringbah Station
+2118249|Carlingford Light Rail
+221810|Carlton Station
+216330|Carramar Station
+24701|Casino Station
+2154391|Castle Hill Station
+217030|Casula Station
+2000257|Central Grand Concourse Light Rail
+200060|Central Station
+206710|Chatswood Station
+211920|Cheltenham Station
+2126158|Cherrybrook Station
+216220|Chester Hill Station
+2145553|Childrens Hospital Light Rail
+2000169|Chinatown Light Rail
+20462|Chiswick Wharf
+2150135|Church Street Light Rail
+200020|Circular Quay
+2300123|Civic Light Rail
+275630|Clarendon Station
+214230|Clyde Station
+250850|Coalcliff Station
+G17569|Cobram Station
+20009|Cockatoo Island Wharf
+228430|Cockle Creek Station
+24501|Coffs Harbour Station
+251530|Coledale Station
+222610|Como Station
+213810|Concord West Station
+28772|Condobolin Station
+250030|Coniston Station
+2000262|Convention Centre Light Rail
+27011|Coolamon Station
+25901|Cootamundra Station
+251820|Corrimal Station
+208120|Cowan Station
+20901|Cremorne Point Wharf
+250520|Cringila Station
+223020|Cronulla Station
+2300125|Crown Street Light Rail
+206516|Crows Nest Station
+213210|Croydon Station
+26601|Culcairn Station
+253020|Dapto Station
+20271|Darling Point Wharf
+28781|Darnick Station
+211410|Denistone Station
+202020|Domestic Airport Station
+276710|Doonside Station
+226420|Dora Creek Station
+20281|Double Bay Wharf
+256910|Douglas Park Station
+20471|Drummoyne Wharf
+28301|Dubbo Station
+220364|Dulwich Grove Light Rail
+220363|Dulwich Hill Light Rail
+220310|Dulwich Hill Station
+211753|Dundas Light Rail
+242010|Dungog Station
+203362|ES Marks Light Rail
+221320|East Hills Station
+232330|East Maitland Station
+275310|East Richmond Station
+212210|Eastwood Station
+202710|Edgecliff Station
+217426|Edmondson Park Station
+275020|Emu Plains Station
+223310|Engadine Station
+212110|Epping Station
+204310|Erskineville Station
+28771|Euabalong West Station
+24411|Eungai Station
+257930|Exeter Station
+2000264|Exhibition Centre Light Rail
+216510|Fairfield Station
+251910|Fairy Meadow Station
+228330|Fassifern Station
+277610|Faulconbridge Station
+2150163|Fennell Street Light Rail
+214020|Flemington Station
+200066|Gadigal Station
+253420|Gerringong Station
+28311|Geurie Station
+203781|Glebe Light Rail
+277310|Glenbrook Station
+216710|Glenfield Station
+24221|Gloucester Station
+207210|Gordon Station
+225040|Gosford Station
+2580198|Goulburn Big Merino, Lockyer St
+258010|Goulburn Station
+24601|Grafton Station
+214240|Granville Station
+201710|Green Square Station
+20651|Greenwich Point Wharf
+2065145|Greenwich Wharf
+281023|Grenfell Historic Railway Station
+233410|Greta Station
+26801|Griffith Station
+216110|Guildford Station
+23801|Gunnedah Station
+25811|Gunning Station
+222710|Gymea Station
+230310|Hamilton Station
+25871|Harden Station
+215010|Harris Park Station
+208310|Hawkesbury River Station
+2040111|Hawthorne Light Rail
+2000168|Haymarket Light Rail
+277910|Hazelbrook Station
+223320|Heathcote Station
+250810|Helensburgh Station
+26581|Henty Station
+232210|Hexham Station
+232010|High Street Station
+242040|Hilldale Station
+2154392|Hills Showground Station
+217310|Holsworthy Station
+214010|Homebush Station
+2300107|Honeysuckle Light Rail
+207720|Hornsby Station
+211158|Huntleys Point Wharf
+219310|Hurlstone Park Station
+222010|Hurstville Station
+256510|Ingleburn Station
+202030|International Airport Station
+28782|Ivanhoe Station
+222620|Jannali Station
+G26001|John James Hospital, Strickland Cr
+200939|John Street Square Light Rail
+203779|Jubilee Park Light Rail
+26631|Junee Station
+203294|Juniors Kingsford Light Rail
+278020|Katoomba Station
+2155382|Kellyville Station
+253010|Kembla Grange Station
+24401|Kempsey Station
+24391|Kendall Station
+203361|Kensington Light Rail
+253330|Kiama Station
+207110|Killara Station
+201110|Kings Cross Station
+203295|Kingsford Light Rail
+220810|Kingsgrove Station
+274720|Kingswood Station
+223230|Kirrawee Station
+20614|Kirribilli Wharf
+21122|Kissing Point Wharf
+221710|Kogarah Station
+225620|Koolewong Station
+23521|Kootingal Station
+228910|Kotara Station
+20892|Kurraba Point Wharf
+24741|Kyogle Station
+219510|Lakemba Station
+275030|Lapstone Station
+278310|Lawson Station
+27051|Leeton Station
+2040113|Leichhardt North Light Rail
+216310|Leightonfield Station
+217933|Leppington Station
+256010|Leumeah Station
+278010|Leura Station
+204920|Lewisham Station
+204993|Lewisham West Light Rail
+214110|Lidcombe Station
+2040101|Lilyfield Light Rail
+277820|Linden Station
+207010|Lindfield Station
+225070|Lisarow Station
+24801093|Lismore Historic Railway Station
+24801094|Lismore Transit Centre, Molesworth St
+279010|Lithgow Station
+217020|Liverpool Station
+232110|Lochinvar Station
+223220|Loftus Station
+250510|Lysaghts Station
+256030|Macarthur Station
+201520|Macdonaldtown Station
+24471|Macksville Station
+256410|Macquarie Fields Station
+211340|Macquarie Park Station
+211310|Macquarie University Station
+232020|Maitland Station
+209573|Manly Wharf
+214820|Marayong Station
+2040109|Marion Light Rail
+220410|Marrickville Station
+200030|Martin Place Station
+242050|Martins Creek Station
+257940|Marulan Station
+202010|Mascot Station
+20601|McMahons Point Wharf
+211430|Meadowbank Station
+21141|Meadowbank Wharf
+278030|Medlow Bath Station
+256310|Menangle Park Station
+256810|Menangle Station
+28791|Menindee Station
+216010|Merrylands Station
+232310|Metford Station
+G3500211|Mildura Airport
+G44245|Mildura Base Hospital Stop 2
+G17976|Mildura Station
+279821|Millthorpe Station
+206110|Milsons Point Station
+20611|Milsons Point Wharf
+232050|Mindaribba Station
+253310|Minnamurra Station
+256610|Minto Station
+222810|Miranda Station
+257510|Mittagong Station
+286684|Molong Historic Railway Station
+202195|Moore Park Light Rail
+24001|Moree Station
+226410|Morisset Station
+222310|Mortdale Station
+20881|Mosman Bay Wharf
+257710|Moss Vale Station
+207910|Mount Colah Station
+277010|Mount Druitt Station
+208010|Mount Kuring-gai Station
+278610|Mount Victoria Station
+285042|Mudgee Station
+275610|Mulgrave Station
+23381|Murrurundi Station
+2484133|Murwillumbah Historic Railway Station
+200040|Museum Station
+233310|Muswellbrook Station
+24481|Nambucca Heads Station
+2250772|Narara Station
+23901|Narrabri Station
+27001|Narrandera Station
+220920|Narwee Station
+20891|Neutral Bay Wharf
+2300129|Newcastle Beach Light Rail
+229310|Newcastle Interchange Station
+204210|Newtown Station
+2151158|Ngara Light Rail
+225060|Niagara Park Station
+207620|Normanhurst Station
+211320|North Ryde Station
+213710|North Strathfield Station
+206010|North Sydney Station
+20603|North Sydney Wharf
+250010|North Wollongong Station
+2153477|Norwest Station
+252920|Oak Flats Station
+222320|Oatley Station
+20902|Old Cremorne Wharf
+212710|Olympic Park Station
+2800216|Orange East Fork Station
+28001|Orange Station
+250830|Otford Station
+225810|Ourimbah Station
+2000253|Paddy's Markets Light Rail
+221110|Padstow Station
+246374|Palmers Island Public School, Yamba Rd
+221310|Panania Station
+28701|Parkes Station
+2150132|Parramatta Square Light Rail
+215020|Parramatta Station
+21501|Parramatta Wharf
+242110|Paterson Station
+214530|Pendle Hill Station
+212020|Pennant Hills Station
+275010|Penrith Station
+257920|Penrose Station
+222210|Penshurst Station
+204910|Petersham Station
+257110|Picton Station
+200954|Pirrama Park Wharf
+225030|Point Clare Station
+250530|Port Kembla North Station
+250540|Port Kembla Station
+2150149|Prince Alfred Square Light Rail
+219610|Punchbowl Station
+207310|Pymble Station
+200943|Pyrmont Bay Light Rail
+200910|Pyrmont Bay Wharf
+2000171|QVB Light Rail
+276310|Quakers Hill Station
+2620338|Queanbeyan Bus Interchange
+26201|Queanbeyan Station
+2300127|Queens Wharf Light Rail
+23431|Quirindi Station
+2031167|Randwick Light Rail
+201510|Redfern Station
+214310|Regents Park Station
+221210|Revesby Station
+213820|Rhodes Station
+275320|Richmond Station
+276510|Riverstone Station
+221010|Riverwood Station
+2150128|Robin Thomas Light Rail
+G16969|Robinvale Station
+221620|Rockdale Station
+276610|Rooty Hill Station
+20291|Rose Bay Wharf
+214214|Rosehill Gardens Light Rail
+206910|Roseville Station
+2155383|Rouse Hill Station
+G13307|Royal Adelaide Hospital, North Tce
+202158|Royal Randwick Light Rail
+203839|Rozelle Bay Light Rail
+2790128|Rydal Station
+21151|Rydalmere Wharf
+230430|Sandgate Station
+24521|Sawtell Station
+251510|Scarborough Station
+276220|Schofields Station
+233710|Scone Station
+216210|Sefton Station
+214710|Seven Hills Station
+20342|Seymour Station
+2529218|Shellharbour Junction Station
+233010|Singleton Station
+20882|South Mosman Wharf
+22180|Southern Cross (Melbourne)
+277720|Springwood Station
+200050|St James Station
+206520|St Leonards Station
+276010|St Marys Station
+204410|St Peters Station
+204810|Stanmore Station
+250840|Stanwell Park Station
+213510|Strathfield Station
+28201|Stuart Town Station
+213010|Summer Hill Station
+201029|Surry Hills Light Rail
+223210|Sutherland Station
+204420|Sydenham Station
+21271|Sydney Olympic Park Wharf
+257310|Tahmoor Station
+2155384|Tallawong Station
+257950|Tallong Station
+234012|Tamworth Station
+258011|Tarago Station
+27871|Tarana Station
+24301|Taree Station
+20883|Taronga Zoo Wharf
+232220|Tarro Station
+225020|Tascott Station
+2040107|Taverners Hill Light Rail
+232030|Telarah Station
+211750|Telopea Light Rail
+204430|Tempe Station
+228420|Teralba Station
+26551|The Rock Station
+200941|The Star Light Rail
+251550|Thirroul Station
+212010|Thornleigh Station
+232240|Thornton Station
+214610|Toongabbie Station
+200070|Town Hall Station
+251830|Towradgi Station
+2150115|Tramway Avenue Light Rail
+225910|Tuggerah Station
+207410|Turramurra Station
+220530|Turrella Station
+248593|Tweed Mall, Wharf St
+203360|UNSW Anzac Parade Light Rail
+2031156|UNSW High Street Light Rail
+252610|Unanderra Station
+235813|Uralla Station
+24551|Urunga Station
+277710|Valley Heights Station
+206044|Victoria Cross Station
+232320|Victoria Street Station
+216320|Villawood Station
+276520|Vineyard Station
+26501|Wagga Wagga Station
+207610|Wahroonga Station
+207710|Waitara Station
+23541|Walcha Road Station
+242020|Wallarobba Station
+284594|Wallerawang Station
+20356|Wangaratta Station
+2031157|Wansey Road Light Rail
+230420|Warabrook Station
+220368|Waratah Mills Light Rail
+230410|Waratah Station
+225930|Warnervale Station
+207420|Warrawee Station
+277420|Warrimoo Station
+217010|Warwick Farm Station
+223330|Waterfall Station
+201721|Waterloo Station
+20301|Watsons Bay Wharf
+24461|Wauchope Station
+206020|Waverton Station
+28202|Wellington Station
+278210|Wentworth Falls Station
+200935|Wentworth Park Light Rail
+214520|Wentworthville Station
+274710|Werrington Station
+23411|Werris Creek Station
+211420|West Ryde Station
+2145584|Westmead Hospital Light Rail
+214510|Westmead Station
+219520|Wiley Park Station
+23391|Willow Tree Station
+275620|Windsor Station
+257910|Wingello Station
+24291|Wingham Station
+242030|Wirragulla Station
+220510|Wolli Creek Station
+250020|Wollongong Station
+206510|Wollstonecraft Station
+251520|Wombarra Station
+225010|Wondabyne Station
+277810|Woodford Station
+223010|Woolooware Station
+21101|Woolwich Wharf
+251710|Woonona Station
+225610|Woy Woy Station
+225940|Wyee Station
+200080|Wynyard Station
+225920|Wyong Station
+219910|Yagoona Station
+211656|Yallamundi Light Rail
+25821|Yass Junction Station
+216120|Yennora Station
+257540|Yerrinbool Station
+278630|Zig Zag Station
